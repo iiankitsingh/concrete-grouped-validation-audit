@@ -1,0 +1,1 @@
+Yeh, I. (1998). Concrete Compressive Strength [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5PK67. Official source page: https://archive.ics.uci.edu/dataset/165/concrete+compressive+strength. Dataset license CC BY 4.0. Original XLS not redistributed, and derived outputs retain dataset attribution. No separate code license granted here.

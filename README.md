@@ -1,0 +1,68 @@
+# When random row validation sees the same concrete-material recipe
+
+A retrospective validation-protocol audit prepared for Ankit Singh with automated development assistance. This is a machine-learning benchmark study, **not** concrete design, mix selection, test certification, structural assessment, actual strength prediction guidance, or engineering decision support.
+
+## Finding
+
+For the fixed histogram gradient boosting model, random row-held-out CV yields pooled MAE 3.091 MPa; grouping held-out examples by recorded material recipe raises it to 4.221 MPa (+1.131 MPa; +36.6%). On the same target rows, grouping only by exact full input vector (including age) gives 3.134 MPa, just +0.043 MPa versus random row partition. Thus merely eliminating identical input overlap is not enough to evaluate unseen-recipe performance on this particular benchmark.
+
+The source has 1,030 records and 428 rounded material-quantity recipe keys (seven inputs excluding age). 784 records belong to a repeated recipe, 182 recipes appear at multiple recorded ages, and the largest recipe has 20 rows. There are 996 full-input keys after including age; 53 records belong to repeated full-input keys. 25 records are exact copies of earlier records across all fields, and 9 repeated-input key groups contain differing target strengths. These may be repeated experiments; source does not establish whether they are duplicate records or measurements of different specimens.
+
+In random row CV, 74.11% of test rows have at least one training record with their same recipe key; 4.72% have a full-input key overlap. Full-input group CV eliminates that latter overlap but leaves 74.53% recipe overlap. Recipe grouping eliminates both by construction. This is overlap across an evaluation partition, not evidence that original research or a real deployed process used leaked outcomes.
+
+## Matched out-of-fold evaluation
+
+Three pre-specified seeds; each uses 5 folds and scores every source row exactly once. The same 3,090 test outcomes are compared under each splitting protocol. All models and features are fixed before fitting, with no post-hoc tuning. Four models are compared.
+
+| Model | Random row MAE / RMSE | Full-input group MAE / RMSE | Recipe group MAE / RMSE |
+|---|---:|---:|---:|
+| Training mean | 13.469 / 16.718 | 13.481 / 16.729 | 13.508 / 16.769 |
+| Scaled ridge | 8.377 / 10.528 | 8.388 / 10.548 | 8.403 / 10.601 |
+| Scaled 5-nearest neighbors | 5.609 / 7.868 | 6.133 / 8.421 | 6.032 / 8.466 |
+| Histogram gradient boosting | 3.091 / 4.460 | 3.134 / 4.463 | 4.221 / 5.888 |
+
+All errors in MPa (lower better). The recipe-group model errors evaluate recorded material-quantity keys absent from the fold's training rows, not unseen physical mixes of verified batch origin or new buildings. The fixed HGB model is most accurate among these tested models for each split; no future choice is established.
+
+For the HGB model, the MAE comparison remains in the same direction in all three repetitions:
+
+| Seed | Row | Input group | Recipe group |
+|---|---:|---:|---:|
+| 17 | 3.103 | 3.031 | 4.308 |
+| 41 | 3.085 | 3.248 | 4.203 |
+| 83 | 3.085 | 3.122 | 4.153 |
+
+If 25 exact full-row copies are removed, the single pre-specified sensitivity repetition (seed 17, 1,005 distinct full rows) gives HGB MAE 3.220, 3.087 and 4.253 MPa for the respective protocols. Thus exact duplicate rows alone do not explain the recipe-grouped error increase. The random-row result in the sensitivity should be compared only within the same 1,005 rows, not directly with the pooled original result.
+
+Per-recipe macro MAE (equal weight per recipe key) for HGB is 3.377, 3.356, and 3.942 MPa, respectively. Recipe clusters with many rows therefore contribute to the pooled difference, but equal weighting does not remove it.
+
+### Conditional paired uncertainty
+
+The primary contrast is recipe group minus random row MAE. Cluster bootstrap of paired absolute-error differences over 428 recipe keys, preserving within-recipe rows and all three repeats, gives descriptive 95% percentile ranges (2,000 draws).
+
+| Model | Full-input minus row | Recipe minus row |
+|---|---|---|
+| Mean | +0.012 [−0.004,+0.027] | +0.039 [+0.013,+0.065] |
+| Ridge | +0.011 [−0.019,+0.040] | +0.026 [−0.019,+0.074] |
+| 5-nearest neighbors | +0.524 [+0.043,+1.107] | +0.423 [−0.158,+1.113] |
+| HGB | +0.043 [−0.052,+0.138] | +1.131 [+0.868,+1.395] |
+
+The KNN ordering is not monotone: the full-input-grouped MAE exceeds recipe-grouped MAE in this sample and the paired recipe contrast crosses zero. Ridge's relative difference is very small. Group splitting also changes training sample sizes and composition (row folds all 206 held-out rows; input-group folds range 202–214, recipe-group 186–224), so these contrasts cannot isolate the causal effect of overlap. They describe the performance difference between fixed validation schemes.
+
+The paired cluster ranges do not account for model refitting variability across alternative data, long-range group similarity, or external-site transfer. Multiple repeats share source data and must not be interpreted as independent experiments or confirmatory significance claims.
+
+## Data, method and reproducibility
+
+Yeh, I. (1998). *Concrete Compressive Strength*. UCI Machine Learning Repository. DOI [10.24432/C5PK67](https://doi.org/10.24432/C5PK67). [Official dataset page](https://archive.ics.uci.edu/dataset/165/concrete+compressive+strength); source license [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). 1,030 real historical measurements with eight numeric inputs and one numeric measured target. The exact material quantities and fitted models are not redistributed here. Official archive SHA256 dad85d14de8aee4e07479daa774e6b569a313715b71a3b92c95a07cf91c2c9a7; unmodified XLS SHA256 710076c66b9ca3f8050e7942f3dcbdbe04013534daeb0077ffd3079a52d8e0c4.
+
+Recipe keys are the seven reported material quantities rounded to 0.001 kg/m³ to canonicalize storage representation, without age. Full-input keys add recorded age. Distinct keys are **not** proven distinct physical batches or chemically independent recipes; near-identical mixtures can still be in separate folds. This dataset does not report actual project/site, batch IDs, certification specimens, engineering standards, uncertainty, or local construction context.
+
+Five-fold shuffled KFold for row partitions, five-fold shuffled GroupKFold for grouped partitions with seeds 17, 41, 83. Scaling in ridge and KNN is fit from training rows only. HGB hyperparameters, preprocessing, duplicate handling and bootstrap were frozen before downloading the source (protocol SHA256 bfbad43e62685d9b08fcef8671b48e5a01cef08a549e677c0bcf78e14fcc5b12). All predictions are out of fold; the point is validation behavior, not model optimization.
+
+Python 3.12.16, NumPy 2.3.5, pandas 2.2.3, scikit-learn 1.8.0, SciPy 1.17.0, xlrd 2.0.1 on Linux CPU. Install the pinned requirements in an isolated environment, run:
+
+    python fetch.py
+    sh run.sh
+
+The fetcher pins the official archive digest. Five independent tests read the raw XLS separately with xlrd and confirm the file digests and row/group counts; verify all test-row coverage and partition-wise group disjointness; reconstruct training complements from saved fold IDs and refit all 60 model×fold cases for the first seed; independently recompute pooled/repeat/sensitivity metrics and the 16 bootstrap endpoints. The two complete runs produced byte-identical metrics and OOF prediction tables. Only aggregate metrics are shipped; row-level predictions and raw XLS are generated locally and excluded by .gitignore. Expected digests of generated outputs are listed in REPLAY_HASHES.txt. No pretrained artifacts or deployment code.
+
+This study is a retrospective illustration on a single historical research benchmark. No novelty, Indian context, mix design/certification, causal, prospective, safety or deployment claim. No separate code license assigned by this report.
