@@ -1,0 +1,5 @@
+data/
+membership.csv
+predictions.csv
+group_scores.csv
+__pycache__/

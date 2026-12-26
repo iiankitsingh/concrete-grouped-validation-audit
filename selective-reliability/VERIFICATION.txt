@@ -1,0 +1,4 @@
+Python 3.12.16
+6 tests passed.
+Independent audit PASS: 6,121 held-out row predictions; 2,574 independent group distances/score/MAE checks; 150 risk records; 428 groups exactly once/seed on test.
+Two full fits/results: membership.csv, predictions.csv, group_scores.csv, risk.csv, correlations.csv byte-identical hashes.
