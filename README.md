@@ -63,6 +63,8 @@ Python 3.12.16, NumPy 2.3.5, pandas 2.2.3, scikit-learn 1.8.0, SciPy 1.17.0, xlr
     python fetch.py
     sh run.sh
 
+For a non-destructive portable replay that leaves archived results unchanged and separates local repeatability from historical Linux hash identity, see [optional portable replay](PORTABLE-REPLAY.md).
+
 The fetcher pins the official archive digest. Five independent tests read the raw XLS separately with xlrd and confirm the file digests and row/group counts; verify all test-row coverage and partition-wise group disjointness; reconstruct training complements from saved fold IDs and refit all 60 model×fold cases for the first seed; independently recompute pooled/repeat/sensitivity metrics and the 16 bootstrap endpoints. The two complete runs produced byte-identical metrics and OOF prediction tables. Only aggregate metrics are shipped; row-level predictions and raw XLS are generated locally and excluded by .gitignore. Expected digests of generated outputs are listed in REPLAY_HASHES.txt. No pretrained artifacts or deployment code.
 
 This study is a retrospective illustration on a single historical research benchmark. No novelty, Indian context, mix design/certification, causal, prospective, safety or deployment claim. No separate code license assigned by this report.
