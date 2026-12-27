@@ -1,0 +1,18 @@
+{
+  "archived_metrics_sha256": "182cf22c95c9eab388130e70b3ef4f5b6f2606d987de323200666d2f6b74d18f",
+  "contrast_rows": 8,
+  "estimand_rows": 12,
+  "folds_verified": 45,
+  "legacy_micro_macro_metrics_verified": 24,
+  "linux_oof_sha256": "d63d74a13386d7ca9c56e80dd274783545c5fd47e7a3ac7472b292163c2d5bae",
+  "model_prediction_errors": 37080,
+  "oof_records_verified": 9270,
+  "protocols": 3,
+  "recipe_age_keys": 996,
+  "recipe_keys": 428,
+  "records": 1030,
+  "seeds": 3,
+  "source_xls_sha256": "710076c66b9ca3f8050e7942f3dcbdbe04013534daeb0077ffd3079a52d8e0c4",
+  "source_zip_sha256": "dad85d14de8aee4e07479daa774e6b569a313715b71a3b92c95a07cf91c2c9a7",
+  "stratum_rows": 32
+}

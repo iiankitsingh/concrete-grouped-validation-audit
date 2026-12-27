@@ -1,0 +1,3 @@
+# Mac aggregate validation (not an original OOF replay)
+
+On December 27, 2026, all ten delivered file checksums and the fixed protocol hash matched on Apple Silicon macOS. Six unit tests passed. An additional independent Fraction-based aggregate check verified all eight micro-minus-macro/covariance identities, the sum of the 32 multiplicity-stratum contributions, 1,030 records and 428 recipe keys for each contrast, and all directional count totals. No original Linux row-level prediction file was copied to or substituted on the Mac; the full exact archive analysis and independent raw-input audit were run on the original pinned Linux reference, as described in README. The local checks do not imply Mac refitting equivalence.

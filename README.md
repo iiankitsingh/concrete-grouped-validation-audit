@@ -72,3 +72,7 @@ This study is a retrospective illustration on a single historical research bench
 ## Follow-up: selective reliability on unseen recorded recipe groups
 
 [Selective-risk benchmark audit](selective-reliability/README.md) evaluates calibration-only score thresholds across 1,284 held-out group records. At a fixed 80% calibration target, nearest recorded recipe-key distance retained 79.13% and reduced retained group-macro HGB MAE to 3.394 MPa versus 4.212 matched random-retention expectation. Independent six-test audit and Mac primary results passed; secondary disagreement platform differences documented. Aggregate-only publication; no material design, structural safety, or prospective engineering decision support.
+
+## Follow-up: weighting estimands and multiplicity decomposition
+
+[Retrospective weighting estimands](weighting-estimand-decomposition/README.md) reanalyzes the exact immutable Linux OOF reference: row-micro, recipe-macro and nested recorded-age-macro. The HGB recipe-minus-row contrast is +1.1305 micro, +.5650 recipe-macro and +.5648 nested-age; exact covariance decomposition shows how group sizes contribute to the difference. All models and fixed contrasts reported, including direction reversals; six tests, independent exact row-weight audit and byte-identical cloud replay. No model refit, raw outputs, physical engineering or causal claim. Exact Linux archive required.
