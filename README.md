@@ -67,6 +67,19 @@ For a non-destructive portable replay that leaves archived results unchanged and
 
 The fetcher pins the official archive digest. Five independent tests read the raw XLS separately with xlrd and confirm the file digests and row/group counts; verify all test-row coverage and partition-wise group disjointness; reconstruct training complements from saved fold IDs and refit all 60 model×fold cases for the first seed; independently recompute pooled/repeat/sensitivity metrics and the 16 bootstrap endpoints. The two complete runs produced byte-identical metrics and OOF prediction tables. Only aggregate metrics are shipped; row-level predictions and raw XLS are generated locally and excluded by .gitignore. Expected digests of generated outputs are listed in REPLAY_HASHES.txt. No pretrained artifacts or deployment code.
 
+### Optional complete saved-aggregate verification
+
+For a complete original-format **local** report (source ZIP, both prediction CSVs and aggregate metrics JSON), verify its fixed protocol coverage and aggregate arithmetic without refitting the models or rewriting any file. For example, after an existing [portable replay](PORTABLE-REPLAY.md) in `replay/local`:
+
+```sh
+python verify_saved_aggregate.py data/source.zip replay/local/run1
+CONCRETE_SOURCE_ZIP=data/source.zip CONCRETE_SAVED_RESULTS=replay/local/run1 python -m unittest -v test_verify_saved_aggregate.py
+```
+
+Use the actual existing local paths. This does not download any source data; the source ZIP, XLS and frozen protocol hashes must match exactly. It independently checks 1,030 source rows, first-copy deduplication to 1,005 source rows, 9,270 primary and 3,015 dedup prediction-key rows, all 60 fold keys and train/test counts, target alignment, grouped disjointness and overlap metadata. It requires exact complete seed/protocol/model/field keys and recomputes all 60 aggregate model metric groups (including the original per-repeat and dedup reports), overlap fractions and distinct fold-size sets, eight bootstrap cluster counts and point differences, and 16 percentile endpoints from local saved predictions. Counts and keys are exact; aggregate floating values use relative tolerance 1e-12 and absolute tolerance 1e-10. The fixed engine version descriptors are checked. Only `xlrd` is needed for the verifier; it does not import the model libraries or perform a model fit. Two small independent synthetic controls and sixteen local-report controls pass when the above environment variables are supplied; the local-report group is explicitly skipped if the inputs are not supplied. All test copies are temporary and local.
+
+This supplements, but does not replace, the original audit and portable replay. It checks saved evidence consistency, not exact splitter regeneration, fitted-model provenance, Linux historical byte identity or equivalence of Mac refits. The original `REPLAY_HASHES.txt` and portable replay still record historical digests separately. The frozen metrics and original scripts remain unchanged. No raw or generated prediction records are published.
+
 This study is a retrospective illustration on a single historical research benchmark. No novelty, Indian context, mix design/certification, causal, prospective, safety or deployment claim. No separate code license assigned by this report.
 
 ## Follow-up: selective reliability on unseen recorded recipe groups
