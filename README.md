@@ -82,6 +82,10 @@ This supplements, but does not replace, the original audit and portable replay. 
 
 This study is a retrospective illustration on a single historical research benchmark. No novelty, Indian context, mix design/certification, causal, prospective, safety or deployment claim. No separate code license assigned by this report.
 
+## Follow-up: equal-size matched recipe exposure
+
+[Matched recipe-exposure audit](matched-recipe-exposure/README.md) compares 6,816 held-out predictions with identical test ages and matched training counts. HGB recipe-macro MAE is 3.341 versus 4.275 MPa average disjoint; KNN MAE increases, so exposure is not universally beneficial. Seven tests, independent split and aggregate audit, and two byte-identical Linux replays. Aggregate-only retrospective benchmark, not engineering guidance.
+
 ## Follow-up: selective reliability on unseen recorded recipe groups
 
 [Selective-risk benchmark audit](selective-reliability/README.md) evaluates calibration-only score thresholds across 1,284 held-out group records. At a fixed 80% calibration target, nearest recorded recipe-key distance retained 79.13% and reduced retained group-macro HGB MAE to 3.394 MPa versus 4.212 matched random-retention expectation. Independent six-test audit and Mac primary results passed; secondary disagreement platform differences documented. Aggregate-only publication; no material design, structural safety, or prospective engineering decision support.
