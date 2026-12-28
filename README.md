@@ -93,3 +93,7 @@ This study is a retrospective illustration on a single historical research bench
 ## Follow-up: weighting estimands and multiplicity decomposition
 
 [Retrospective weighting estimands](weighting-estimand-decomposition/README.md) reanalyzes the exact immutable Linux OOF reference: row-micro, recipe-macro and nested recorded-age-macro. The HGB recipe-minus-row contrast is +1.1305 micro, +.5650 recipe-macro and +.5648 nested-age; exact covariance decomposition shows how group sizes contribute to the difference. All models and fixed contrasts reported, including direction reversals; six tests, independent exact row-weight audit and byte-identical cloud replay. No model refit, raw outputs, physical engineering or causal claim. Exact Linux archive required.
+
+## Follow-up: row versus whole-recipe interval calibration
+
+[Groupwise calibration audit](groupwise-conformal-intervals/README.md): 37,080 matched interval evaluations; at nominal 90% HGB whole-recipe coverage rose from 85.12% to 91.67%, with 22.2% wider group-average intervals. Six tests and byte-identical Mac replay; aggregate-only historical ML evaluation, not engineering guidance.
